@@ -1,17 +1,20 @@
 #!/usr/bin/env bash
 # =============================================================================
-# AIMF Security — Read-Only macOS Firewall & Listening-Port Audit
+# AIMF Security — Read-Only macOS Firewall & Port-to-Process Diagnostic Audit
 # =============================================================================
 # Strictly READ-ONLY. Makes zero modifications to PF, Murus, LuLu, or macOS.
 #
+# Output is structured to help map open ports to exact macOS processes before
+# configuring Murus (or analyzing sanitized logs with a local/secure AI).
+#
 # Usage:
 #   bash scripts/verify-read-only.sh
-#   sudo bash scripts/verify-read-only.sh   # (optional: shows full pfctl rules)
+#   sudo bash scripts/verify-read-only.sh   # (optional: shows root listeners & pfctl rules)
 # =============================================================================
 set -euo pipefail
 
 echo "================================================================="
-echo " macOS Firewall & Listening-Port Audit (READ-ONLY)"
+echo " macOS Firewall & Port-to-Process Audit (READ-ONLY)"
 echo " Timestamp (UTC): $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
 echo "================================================================="
 echo
@@ -42,7 +45,11 @@ echo "Tip: Entries showing '*:<port>' are bound to 0.0.0.0 (all interfaces)."
 lsof -nP -iTCP -sTCP:LISTEN 2>/dev/null || echo "No listening TCP sockets visible for current user (run with sudo to include root daemons)."
 echo
 
-echo "--- 4. Active System Extensions (LuLu / Network Filters) ---"
+echo "--- 4. Active UDP Sockets (DNS 53, mDNS 5353, QUIC 443, VPN, WebRTC) ---"
+lsof -nP -iUDP 2>/dev/null | head -n 40 || echo "No UDP sockets visible for current user."
+echo
+
+echo "--- 5. Active System Extensions (LuLu / Network Filters) ---"
 if command -v systemextensionsctl >/dev/null 2>&1; then
     systemextensionsctl list 2>&1 | head -n 40 || true
 else
@@ -50,3 +57,4 @@ else
 fi
 echo
 echo "Audit complete (zero system changes made)."
+echo "Reminder: Sanitize usernames/IPs before sharing diagnostics outside a local AI model."
