@@ -41,7 +41,7 @@ Never click "Allow" on reflex. Before answering any LuLu popup, check these five
 |---|---|---|---|
 | **Web Browsers** | Safari, Firefox, Brave, Chrome | **Allow** (Process) | Normal browsing (`443/TCP`, `80/TCP`). |
 | **Apple System Services** | Software Update, `trustd`, iCloud, NTP | **Allow Apple Programs** (ON) | Keeps OS security updates, revocation checks, and clock sync working. |
-| **DNS Resolvers** | `mDNSResponder`, NextDNS / Control D / AdGuard | **Allow** (`53`, `853/TCP`, `443/TCP`) | Leave **Block DNS Traffic** unchecked unless routing all DNS through one dedicated encrypted client. |
+| **DNS Resolvers** | `mDNSResponder`, NextDNS / Control D / AdGuard | **Allow** (`53`, `853/TCP`, `443/TCP`) | **Allow DNS Traffic** (`53/UDP`) is unchecked by default so LuLu monitors per-app DNS; developers on LuLu 4.5+ can also check **Allow Localhost Traffic** for `127.0.0.1` dev tools. |
 | **Communication & Video** | Signal, Slack, Zoom, Teams, FaceTime | **Allow** (signed app) | Uses `443/TCP` + WebRTC UDP media ports. |
 | **VPN Clients** | WireGuard, Mullvad, Proton VPN, Tailscale | **Allow** (VPN app + helper daemon) | Required so your VPN tunnel stays connected (see Section 5 below). |
 | **Scripting / CLI Binaries** | `curl`, `python3`, `osascript`, `nc`, `bash`, `sh` | **Ask / Temporary Allow Only** | **Never permanently Allow All** — prime living-off-the-land exfiltration tools. |
