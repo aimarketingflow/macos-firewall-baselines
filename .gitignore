@@ -1,0 +1,7 @@
+.DS_Store
+*.murus2Preset
+*.license
+*.log
+*.pcap
+*.pcapng
+local-overrides/
