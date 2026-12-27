@@ -40,7 +40,7 @@ In AIMF Security's Apple Silicon memory-pressure testing (reproduced on M1 8 GB 
 
 ## Related AIMF Security Guides
 
-- [LuLu Firewall Setup Guide](https://aimfsecurity.com/macos-defense-guides/macos-defense-lulu-firewall-setup/)
-- [Murus Firewall (`pf`) Guide](https://aimfsecurity.com/macos-defense-guides/macos-defense-murus-firewall/)
-- [macOS Built-in Firewall Configuration](https://aimfsecurity.com/macos-defense-guides/macos-defense-system-firewall-lockdown/)
+- [LuLu Firewall Setup Guide](https://aimfsecurity.com/cyber-defense-guides-by-device/macos-defense-hub/macos-defense-lulu-firewall/)
+- [Murus Firewall (`pf`) Guide](https://aimfsecurity.com/cyber-defense-guides-by-device/macos-defense-hub/macos-defense-murus-firewall/)
+- [macOS Built-in Firewall Configuration](https://aimfsecurity.com/cyber-defense-guides-by-device/macos-defense-hub/macos-defense-system-firewall-lockdown-configuration/)
 - [macOS Remote Login Settings vs. Custom SSHD Backdoors](https://aimfsecurity.com/blog/macos-sshd-backdoors-remote-login/)

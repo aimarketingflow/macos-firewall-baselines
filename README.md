@@ -4,10 +4,10 @@ Safe, practical, well-documented firewall baseline configurations for everyday m
 
 Maintained by **[AIMF Security](https://aimfsecurity.com/)** as the open-source companion repository to our macOS Defense Guides:
 
-- [LuLu Firewall Setup Guide](https://aimfsecurity.com/macos-defense-guides/macos-defense-lulu-firewall-setup/) — Download LuLu (Free & Open Source): [objective-see.org/products/lulu.html](https://objective-see.org/products/lulu.html)
-- [Murus Firewall (`pf`) Guide](https://aimfsecurity.com/macos-defense-guides/macos-defense-murus-firewall/) — Download / Purchase Murus (Lite Free / Basic $10 / Pro $25): [murusfirewall.com/murus/](https://www.murusfirewall.com/murus/)
-- [macOS Built-in Firewall Configuration Guide](https://aimfsecurity.com/macos-defense-guides/macos-defense-system-firewall-lockdown/)
-- [All AIMF Defense Guides](https://aimfsecurity.com/defense-guides/)
+- [LuLu Firewall Setup Guide](https://aimfsecurity.com/cyber-defense-guides-by-device/macos-defense-hub/macos-defense-lulu-firewall/) — Download LuLu (Free & Open Source): [objective-see.org/products/lulu.html](https://objective-see.org/products/lulu.html)
+- [Murus Firewall (`pf`) Guide](https://aimfsecurity.com/cyber-defense-guides-by-device/macos-defense-hub/macos-defense-murus-firewall/) — Download / Purchase Murus (Lite Free / Basic $10 / Pro $25): [murusfirewall.com/murus/](https://www.murusfirewall.com/murus/)
+- [macOS Built-in Firewall Configuration Guide](https://aimfsecurity.com/cyber-defense-guides-by-device/macos-defense-hub/macos-defense-system-firewall-lockdown-configuration/)
+- [All AIMF Defense Guides](https://aimfsecurity.com/cybersecurity-projects/cyberdefense-guides/)
 
 > **Safety Notice:** Nothing in this repository modifies your Mac automatically. Every `pf.conf` template is syntax-checked offline with `pfctl -nf` (parse-only). Always keep [docs/RECOVERY.md](docs/RECOVERY.md) handy before applying firewall changes.
 
@@ -29,7 +29,7 @@ See **[docs/WHY-LAYERING-MATTERS.md](docs/WHY-LAYERING-MATTERS.md)** for the ful
 
 ## Track A: LuLu Outbound Firewall (App-Level Control)
 
-Use **[lulu/LULU-BASELINE-CHECKLIST.md](lulu/LULU-BASELINE-CHECKLIST.md)** alongside the [LuLu Setup Guide](https://aimfsecurity.com/macos-defense-guides/macos-defense-lulu-firewall-setup/) to learn:
+Use **[lulu/LULU-BASELINE-CHECKLIST.md](lulu/LULU-BASELINE-CHECKLIST.md)** alongside the [LuLu Setup Guide](https://aimfsecurity.com/cyber-defense-guides-by-device/macos-defense-hub/macos-defense-lulu-firewall/) to learn:
 - The **5-question Allow vs. Block popup decision framework** (process path, code signature, destination, port, and scope: Temporary vs. Endpoint vs. Process)
 - **Open / Public Wi-Fi best practices** (Interactive Mode, temporary captive-portal handling, blocking unknown background updaters)
 - **VPN best practices** (allowing the VPN daemon cleanly, understanding how LuLu filters *before* the tunnel, and catching DNS leaks)
